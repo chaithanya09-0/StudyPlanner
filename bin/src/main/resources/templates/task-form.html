@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Task Form</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <h1 th:if="${task.id == null}">Add Task</h1>
+    <h1 th:if="${task.id != null}">Edit Task</h1>
+    <form th:action="@{/tasks}" th:object="${task}" method="post">
+        <input type="hidden" th:field="*{id}" />
+        <label>Subject: <input type="text" th:field="*{subject}" /></label><br>
+        <label>Description: <textarea th:field="*{description}"></textarea></label><br>
+        <label>Due Date: <input type="date" th:field="*{dueDate}" /></label><br>
+        <label>Status:
+            <select th:field="*{status}">
+                <option value="pending">Pending</option>
+                <option value="completed">Completed</option>
+            </select>
+        </label><br>
+        <label>Priority:
+            <select th:field="*{priority}">
+                <option value="high">High</option>
+                <option value="medium">Medium</option>
+                <option value="low">Low</option>
+            </select>
+        </label><br>
+        <button type="submit">Save</button>
+    </form>
+    <a href="/tasks">Back to List</a>
+    <script src="/js/scripts.js"></script>
+</body>
+</html>

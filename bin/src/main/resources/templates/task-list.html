@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Task List</title>
+    <link rel="stylesheet" href="/css/styles.css">  <!-- Link to CSS -->
+</head>
+<body>
+    <h1>Study Planner - Tasks</h1>
+    <a href="/tasks/new">Add New Task</a>
+    <h2>Filters:</h2>
+    <a href="/tasks?status=pending">Pending</a> |
+    <a href="/tasks?status=completed">Completed</a> |
+    <a href="/tasks?priority=high">High Priority</a> |
+    <a href="/tasks?priority=medium">Medium</a> |
+    <a href="/tasks?priority=low">Low</a> |
+    <a href="/tasks">All</a>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Subject</th>
+                <th>Description</th>
+                <th>Due Date</th>
+                <th>Status</th>
+                <th>Priority</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="task : ${tasks}">
+                <td th:text="${task.id}"></td>
+                <td th:text="${task.subject}"></td>
+                <td th:text="${task.description}"></td>
+                <td th:text="${task.dueDate}"></td>
+                <td th:text="${task.status}"></td>
+                <td th:text="${task.priority}"></td>
+                <td>
+                    <a th:href="@{/tasks/edit/{id}(id=${task.id})}">Edit</a>
+                    <a th:href="@{/tasks/delete/{id}(id=${task.id})}">Delete</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <script src="/js/scripts.js"></script>  <!-- Link to JS -->
+</body>
+</html>
